@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИТМ-Сервис — ремонт и обслуживание электроники в Смоленске</title>
+  <meta name="description" content="ИТМ-Сервис ремонтирует и обслуживает промышленное, банковское, офисное, торговое и бытовое оборудование в Смоленске.">
+  <meta property="og:title" content="ИТМ-Сервис — ремонт и обслуживание электроники в Смоленске">
+  <meta property="og:description" content="Диагностика, ремонт и обслуживание оборудования — от ИБП и ЧПУ до счетчиков Dors, ноутбуков и серверов.">
+  <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ИТМ-Сервис — ремонт и обслуживание электроники в Смоленске">
+  <meta name="twitter:description" content="Диагностика, ремонт и обслуживание промышленного, банковского, офисного, торгового и бытового оборудования.">
+    
+  <style>
+    :root{
+      --bg:#05080c;
+      --panel:#0a1016;
+      --panel-2:#0d151d;
+      --text:#edf3f5;
+      --muted:#8c9aa4;
+      --line:#23303a;
+      --cyan:#27b7e8;
+      --lime:#91cf38;
+      --violet:#8970bd;
+      --orange:#f4b448;
+      --max:1180px;
+      --shadow:0 20px 55px rgba(0,0,0,.42)
+    }
+
+    *{box-sizing:border-box}
+
+    html{
+      scroll-behavior:smooth;
+      background:var(--bg)
+    }
+
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      line-height:1.55;
+      background-color:var(--bg);
+      background-image:
+        linear-gradient(rgba(126,157,174,.045) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(126,157,174,.045) 1px,transparent 1px),
+        linear-gradient(135deg,transparent 0 49.7%,rgba(39,183,232,.035) 49.8%,transparent 50.1%),
+        linear-gradient(315deg,transparent 0 49.7%,rgba(145,207,56,.025) 49.8%,transparent 50.1%);
+      background-size:72px 72px,72px 72px,144px 144px,192px 192px;
+      background-attachment:fixed
+    }
+
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.5;
+      background:
+        linear-gradient(180deg,transparent 0%,rgba(255,255,255,.018) 50%,transparent 100%);
+      background-size:100% 7px
+    }
+
+    body:after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      background:
+        radial-gradient(circle at 50% -20%,rgba(56,94,112,.12),transparent 42%),
+        linear-gradient(90deg,rgba(0,0,0,.28),transparent 20%,transparent 80%,rgba(0,0,0,.28));
+    }
+
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    :focus-visible{
+      outline:3px solid var(--lime);
+      outline-offset:4px
+    }
+
+    .container{
+      width:min(var(--max),calc(100% - 40px));
+      margin:0 auto
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(5,8,12,.94);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(14px)
+    }
+
+    .nav{
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px
+    }
+
+    .brand{
+      display:inline-flex;
+      align-items:center;
+      gap:14px;
+      text-decoration:none;
+      min-width:max-content
+    }
+
+    .brand img{
+      width:68px;
+      height:68px;
+      object-fit:contain;
+      background:transparent
+    }
+
+    .brand strong{
+      font-size:14px;
+      letter-spacing:.08em;
+      text-transform:uppercase
+    }
+
+    .brand small{
+      display:block;
+      color:var(--muted);
+      font-size:10px;
+      letter-spacing:.12em;
+      margin-top:2px
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      font-size:13px;
+      color:var(--muted)
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      transition:color .2s ease
+    }
+
+    .nav-links a:hover{color:var(--cyan)}
+
+    .nav-links .social-link{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:34px;
+      padding:0 12px;
+      border:1px solid var(--cyan);
+      color:var(--text);
+      font-weight:700;
+      white-space:nowrap
+    }
+
+    .nav-links .social-link:hover{
+      background:var(--cyan);
+      color:#071016
+    }
+
+    .nav-links .max-link{border-color:var(--violet)}
+
+    .nav-links .max-link:hover{
+      background:var(--violet);
+      color:#fff
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:10px
+    }
+
+    .phone-link{
+      color:var(--text);
+      font-size:13px;
+      text-decoration:none;
+      white-space:nowrap
+    }
+
+    .menu-toggle{
+      display:none;
+      background:transparent;
+      color:var(--text);
+      border:1px solid var(--line);
+      padding:10px 12px;
+      cursor:pointer;
+      font:inherit
+    }
+
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 20px;
+      border:1px solid var(--lime);
+      background:var(--lime);
+      color:#0b100b;
+      font-weight:800;
+      font-size:13px;
+      text-decoration:none;
+      letter-spacing:.03em;
+      transition:transform .2s ease,background .2s ease,color .2s ease
+    }
+
+    .button:hover{
+      transform:translateY(-2px);
+      background:#b0ed4d
+    }
+
+    .button.secondary{
+      border-color:var(--cyan);
+      background:transparent;
+      color:var(--text)
+    }
+
+    .button.secondary:hover{
+      background:var(--cyan);
+      color:#071016
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      color:var(--lime);
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.16em
+    }
+
+    .eyebrow:before{
+      content:"";
+      width:26px;
+      height:2px;
+      background:var(--lime)
+    }
+
+    h1,h2,h3,p{margin-top:0}
+
+    h1,h2,h3{
+      line-height:1.08;
+      letter-spacing:-.035em
+    }
+
+    h1{
+      font-size:clamp(42px,6vw,78px);
+      max-width:780px;
+      margin-bottom:24px
+    }
+
+    h2{
+      font-size:clamp(31px,4vw,52px);
+      margin-bottom:18px
+    }
+
+    h3{
+      font-size:20px;
+      margin-bottom:10px
+    }
+
+    .hero{
+      position:relative;
+      min-height:690px;
+      display:flex;
+      align-items:center;
+      border-bottom:1px solid var(--line);
+      overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(5,8,12,.94),rgba(5,8,12,.72) 55%,rgba(5,8,12,.9)),
+        repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.012) 6px)
+    }
+
+
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:70px;
+      align-items:center
+    }
+
+    .hero-copy p{
+      max-width:700px;
+      color:var(--muted);
+      font-size:18px;
+      margin-bottom:32px
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px
+    }
+
+    .hero-mark{
+      display:grid;
+      place-items:center;
+      min-height:390px;
+      border-left:1px solid var(--line);
+      position:relative
+    }
+
+    .hero-mark img{
+      position:relative;
+      z-index:1;
+      width:min(390px,78%);
+      background:transparent;
+      padding:0;
+      
+    }
+
+    section{padding:105px 0}
+
+    .section-head{
+      max-width:720px;
+      margin-bottom:46px
+    }
+
+    .section-head p{
+      color:var(--muted);
+      font-size:17px
+    }
+
+    .problem{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:70px;
+      align-items:start
+    }
+
+    .problem-list{
+      border-top:1px solid var(--line)
+    }
+
+    .problem-row{
+      display:grid;
+      grid-template-columns:42px 1fr;
+      gap:18px;
+      padding:22px 0;
+      border-bottom:1px solid var(--line)
+    }
+
+    .problem-row span{
+      color:var(--orange);
+      font-weight:800;
+      font-size:14px
+    }
+
+    .problem-row p{
+      color:var(--muted);
+      margin-bottom:0
+    }
+
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      border-top:1px solid var(--line);
+      border-left:1px solid var(--line)
+    }
+
+    .service-item{
+      padding:28px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:rgba(10,16,22,.82);
+      min-height:190px
+    }
+
+    .service-item:nth-child(3n+1) h3{color:var(--cyan)}
+    .service-item:nth-child(3n+2) h3{color:var(--lime)}
+    .service-item:nth-child(3n) h3{color:var(--violet)}
+
+    .service-item p{
+      color:var(--muted);
+      margin-bottom:0;
+      font-size:15px
+    }
+
+    .service-logo{
+      width:170px;
+      height:58px;
+      object-fit:contain;
+      object-position:left center;
+      background:transparent;
+      padding:0;
+      margin:8px 0 18px
+    }
+
+    .industrial{
+      background:rgba(8,13,18,.9);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line)
+    }
+
+    .industrial-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:70px;
+      align-items:center
+    }
+
+    .industrial-copy p{
+      color:var(--muted);
+      font-size:17px
+    }
+
+    .industrial-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:1px;
+      background:var(--line);
+      border:1px solid var(--line)
+    }
+
+    .industrial-list div{
+      background:var(--panel-2);
+      padding:24px 20px;
+      font-weight:700;
+      font-size:14px
+    }
+
+    .industrial-list div:before{
+      content:"↳";
+      color:var(--lime);
+      margin-right:10px
+    }
+
+    .advantages{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:70px
+    }
+
+    .advantage-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:28px 34px
+    }
+
+    .advantage{
+      border-top:2px solid var(--cyan);
+      padding-top:17px
+    }
+
+    .advantage:nth-child(2){border-color:var(--lime)}
+    .advantage:nth-child(3){border-color:var(--violet)}
+    .advantage:nth-child(4){border-color:var(--orange)}
+
+    .advantage p{
+      color:var(--muted);
+      margin-bottom:0
+    }
+
+    .diagnostic-note{
+      border:1px solid var(--line);
+      padding:31px;
+      background:#091118;
+      box-shadow:var(--shadow)
+    }
+
+    .diagnostic-note strong{
+      color:var(--lime);
+      display:block;
+      font-size:31px;
+      line-height:1.1;
+      margin-bottom:16px
+    }
+
+    .diagnostic-note p{
+      color:var(--muted);
+      margin-bottom:0
+    }
+
+    .audience{
+      background:rgba(7,12,17,.91);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line)
+    }
+
+    .audience-strip{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      border-left:1px solid var(--line)
+    }
+
+    .audience-card{
+      min-height:175px;
+      padding:26px 23px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line)
+    }
+
+    .audience-card b{
+      display:block;
+      color:var(--cyan);
+      font-size:30px;
+      margin-bottom:15px
+    }
+
+    .audience-card p{
+      color:var(--muted);
+      margin:0;
+      font-size:14px
+    }
+
+    .clients{text-align:center}
+
+    .clients .section-head{
+      margin-left:auto;
+      margin-right:auto
+    }
+
+    .client-carousel{
+      position:relative;
+      overflow:hidden;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line)
+    }
+
+    .client-track{
+      display:flex;
+      transition:transform .45s ease
+    }
+
+    .client-slide{
+      min-width:100%;
+      padding:47px 25px
+    }
+
+    .client-slide h3{
+      font-size:clamp(25px,4vw,44px);
+      color:var(--text);
+      margin-bottom:12px
+    }
+
+    .client-slide p{
+      color:var(--muted);
+      max-width:700px;
+      margin:0 auto
+    }
+
+    .carousel-controls{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:23px
+    }
+
+    .carousel-controls button{
+      width:40px;
+      height:40px;
+      background:transparent;
+      border:1px solid var(--line);
+      color:var(--text);
+      cursor:pointer;
+      font-size:18px
+    }
+
+    .carousel-controls button:hover{
+      border-color:var(--cyan);
+      color:var(--cyan)
+    }
+
+    .pricing{
+      background:rgba(8,13,18,.91);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line)
+    }
+
+    .pricing-layout{
+      display:grid;
+      grid-template-columns:.72fr 1.28fr;
+      gap:70px;
+      align-items:start
+    }
+
+    .price-table{border-top:1px solid var(--line)}
+
+    .price-line{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      padding:21px 0;
+      border-bottom:1px solid var(--line)
+    }
+
+    .price-line span:last-child{
+      color:var(--lime);
+      text-align:right;
+      white-space:nowrap;
+      font-weight:700
+    }
+
+    .price-footnote{
+      color:var(--muted);
+      font-size:14px;
+      margin-top:20px
+    }
+
+    .faq-list{
+      max-width:900px;
+      border-top:1px solid var(--line)
+    }
+
+    details{
+      border-bottom:1px solid var(--line);
+      padding:0
+    }
+
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding:23px 40px 23px 0;
+      position:relative;
+      font-size:17px;
+      font-weight:700
+    }
+
+    summary::-webkit-details-marker{display:none}
+
+    summary:after{
+      content:"+";
+      position:absolute;
+      right:0;
+      top:19px;
+      color:var(--cyan);
+      font-size:25px;
+      font-weight:400
+    }
+
+    details[open] summary:after{content:"−"}
+
+    details p{
+      color:var(--muted);
+      max-width:780px;
+      padding:0 35px 23px 0;
+      margin-bottom:0
+    }
+
+    .contacts{
+      background:rgba(7,12,17,.93);
+      border-top:1px solid var(--line)
+    }
+
+    .contact-layout{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:75px;
+      align-items:start
+    }
+
+    .contact-copy p{
+      color:var(--muted);
+      font-size:17px;
+      max-width:520px
+    }
+
+    .contact-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:27px
+    }
+
+    .contact-data{border-top:1px solid var(--line)}
+
+    .contact-data a,
+    .contact-data div{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+      padding:17px 0;
+      border-bottom:1px solid var(--line);
+      text-decoration:none
+    }
+
+    .contact-data span:first-child{
+      color:var(--muted);
+      font-size:13px
+    }
+
+    .contact-data span:last-child{
+      text-align:right;
+      font-weight:700
+    }
+
+    .contact-data a:hover span:last-child{color:var(--cyan)}
+
+    .map-link{
+      color:var(--cyan);
+      text-decoration:underline;
+      text-decoration-thickness:1px;
+      text-underline-offset:4px
+    }
+
+    footer{
+      padding:27px 0;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px solid var(--line)
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:center
+    }
+
+    @media(max-width:1120px){
+      .nav{gap:16px}
+      .nav-links{gap:11px}
+      .nav-links .social-link{padding:0 9px}
+      .nav-actions{gap:7px}
+      .phone-link{font-size:12px}
+      .nav-actions .button{padding:0 14px}
+    }
+
+    @media(max-width:940px){
+      .nav-links{display:none}
+
+      .menu-toggle{display:block}
+
+      .nav{position:relative}
+
+      .nav-links.open{
+        display:flex;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        padding:20px;
+        background:#05080c;
+        border:1px solid var(--line);
+        flex-direction:column;
+        align-items:flex-start
+      }
+
+      .nav-links.open .social-link{
+        min-height:42px;
+        padding:0 14px
+      }
+
+      .hero-grid,
+      .problem,
+      .industrial-layout,
+      .advantages,
+      .pricing-layout,
+      .contact-layout{
+        grid-template-columns:1fr;
+        gap:42px
+      }
+
+      .hero{
+        min-height:auto;
+        padding:100px 0
+      }
+
+      .hero-mark{
+        border-left:0;
+        border-top:1px solid var(--line);
+        padding-top:50px;
+        min-height:320px
+      }
+
+      .audience-strip{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media(max-width:620px){
+      .container{width:min(100% - 28px,var(--max))}
+      .site-header .button{display:none}
+      .phone-link{font-size:12px}
+      h1{font-size:43px}
+      section{padding:75px 0}
+      .hero-copy p{font-size:16px}
+      .hero:after{display:none}
+
+      .service-grid,
+      .advantage-list,
+      .industrial-list{
+        grid-template-columns:1fr
+      }
+
+      .service-item{min-height:auto}
+
+      .audience-strip{grid-template-columns:1fr 1fr}
+
+      .audience-card{
+        min-height:155px;
+        padding:21px 15px
+      }
+
+      .audience-card b{font-size:25px}
+
+      .price-line{
+        display:block
+      }
+
+      .price-line span:last-child{
+        display:block;
+        text-align:left;
+        margin-top:6px
+      }
+
+      .contact-data a,
+      .contact-data div{
+        display:block
+      }
+
+      .contact-data span:last-child{
+        display:block;
+        text-align:left;
+        margin-top:5px;
+        overflow-wrap:anywhere
+      }
+
+      .footer-inner{display:block}
+
+      .footer-inner span{
+        display:block;
+        margin-top:7px
+      }
+
+      .brand img{
+        width:58px;
+        height:58px
+      }
+
+      .brand{gap:10px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+
+      *,
+      *:before,
+      *:after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important
+      }
+    }
+  
+#company{padding-bottom:0}
+#services{padding-top:clamp(56px,6vw,88px)}
+.problem .section-head,.problem .section-head p:last-child{margin-bottom:0}
+@media(min-width:941px){
+.problem{align-items:stretch}
+.problem-list{display:grid;grid-template-rows:repeat(4,auto)}
+.problem-row{align-items:center}
+}
+.diagnostic-note{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0}
+.diagnostic-note strong{font-size:clamp(24px,2.4vw,31px)}
+.scope{width:100%;height:clamp(126px,14vw,200px);background:linear-gradient(#23303a77 1px,transparent 1px),linear-gradient(90deg,#23303a77 1px,transparent 1px);background-size:24px 24px}
+.client-slide svg{display:block;width:88px;margin:0 auto 22px;filter:drop-shadow(0 0 14px currentColor)}
+@media(max-width:620px){.client-slide{padding:30px 6px}.client-slide svg{width:64px}.diagnostic-note{padding:20px}}
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Какие виды электроники вы ремонтируете?","acceptedAnswer":{"@type":"Answer","text":"Мы ремонтируем и обслуживаем источники бесперебойного питания, частотные преобразователи, модули ЧПУ, промышленное и торговое оборудование, банковское счетное оборудование Dors, DoCash, Kisan, Magner, Hyundai и Hitachi, оргтехнику, смартфоны, планшеты, игровые приставки, ноутбуки, компьютеры, серверы, периферию, телевизоры и коммутационное оборудование."}},
+      {"@type":"Question","name":"Является ли ИТМ-Сервис сервисным центром Dors?","acceptedAnswer":{"@type":"Answer","text":"Да. Компания ИТМ-Сервис является сервисным центром Dors — первой российской компании, специализирующейся на разработке и производстве банковской и кассовой техники."}},
+      {"@type":"Question","name":"Можно ли получить техническое заключение?","acceptedAnswer":{"@type":"Answer","text":"Да. При диагностике оборудования предоставляется техническое заключение с результатами проверки и рекомендациями по дальнейшим работам."}},
+      {"@type":"Question","name":"Вы выполняете BGA-монтаж и программирование ПЗУ?","acceptedAnswer":{"@type":"Answer","text":"Да, выполняем монтаж микросхем BGA и программирование ПЗУ."}},
+      {"@type":"Question","name":"От чего зависит стоимость ремонта?","acceptedAnswer":{"@type":"Answer","text":"Стоимость зависит от типа оборудования, характера неисправности, объема диагностики, необходимых комплектующих и ЗИП. Точную стоимость можно определить после диагностики."}},
+      {"@type":"Question","name":"Работаете ли вы с организациями и частными лицами?","acceptedAnswer":{"@type":"Answer","text":"Да. Мы работаем с малым, средним и крупным бизнесом, ИП, самозанятыми, коммерческими и некоммерческими предприятиями, а также с физическими лицами."}}
+    ]
+  }
+  </script>
+<link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
+<link rel="canonical" href="https://itmpro.ru/">
+<meta property="og:url" content="https://itmpro.ru/">
+<meta property="og:image" content="https://itmpro.ru/og-image.jpg">
+<meta name="twitter:image" content="https://itmpro.ru/og-image.jpg">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="ИТМ-Сервис — на главную">
+        <img src="assets/images/attachment-5.png" alt="Логотип ИТМ-Сервис">
+        <span><strong>ИТМ-Сервис</strong></span>
+      </a>
+
+      <nav class="nav-links" id="main-menu" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#company">О компании</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+        <a class="social-link" href="https://vk.ru/itmpro" target="_blank" rel="noopener" aria-label="ИТМ-Сервис во ВКонтакте">Мы в VK</a>
+        <a class="social-link max-link" href="https://max.ru/" target="_blank" rel="noopener" aria-label="Открыть мессенджер Max">Max</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="phone-link" href="tel:+74812339957">8(4812)339957</a>
+        <a class="button" href="mailto:info@itmpro.ru?subject=Заявка%20на%20ремонт" data-cta>Оставить заявку</a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="main-menu" aria-expanded="false">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Смоленск / Смоленская область</span>
+          <h1>Ремонтируем электронику, на которой держится работа.</h1>
+          <p>Диагностика, ремонт и обслуживание силовой и промышленной электроники, торгового и банковского оборудования, компьютерной техники и ИТ-инфраструктуры, потребительской электроники</p>
+          <div class="hero-actions">
+            <a class="button" href="mailto:info@itmpro.ru?subject=Заявка%20на%20диагностику" data-cta>Запросить диагностику</a>
+            <a class="button secondary" href="#services">Посмотреть услуги</a>
+          </div>
+        </div>
+
+        <div class="hero-mark" aria-label="Логотип компании">
+          <img src="assets/images/attachment-5.png" alt="Фирменный логотип ИТМ-Сервис">
+        </div>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="container problem">
+        <div class="section-head">
+          <span class="eyebrow">О компании</span>
+          <h2>Технический партнер для оборудования бизнеса.</h2>
+          <p>Компания ИТМ-Сервис является сервисным центром Dors — первой российской компании, специализирующейся на разработке и производстве банковской и кассовой техники.</p>
+          <p>Мы помогаем вернуть оборудование в рабочий контур: определяем причину неисправности, оцениваем целесообразность ремонта и выполняем необходимые работы.</p>
+        </div>
+
+        <div class="problem-list">
+          <div class="problem-row"><span>01</span><p>Счетчик монет или купюр не запускается, работает нестабильно или выдает ошибку.</p></div>
+          <div class="problem-row"><span>02</span><p>Неисправность счетно-денежного оборудования влияет на кассовые операции и работу бизнеса.</p></div>
+          <div class="problem-row"><span>03</span><p>Необходима понятная диагностика, а не замена компонентов «наугад».</p></div>
+          <div class="problem-row"><span>04</span><p>Требуются ремонт, техническое обслуживание, обновление ПО под новые купюры, модернизация для удаленного сетевого мониторинга</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Что ремонтируем</span>
+          <h2>Один технический партнер для разных задач.</h2>
+          <p>Работаем с электроникой бизнеса, производства, торговли и частных пользователей.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-item"><h3>Силовая и&nbsp;промышленная электроника</h3><p>Источники бесперебойного питания (ИБП), частотные преобразователи и&nbsp;модули ЧПУ&nbsp;для электропитания оборудования и&nbsp;управления его&nbsp;работой.</p></article>
+          <article class="service-item"><h3>Торговое и&nbsp;банковское оборудование</h3><p>Оборудование для&nbsp;торговых точек и&nbsp;банковских касс, включая счётчики банкнот и&nbsp;монет.</p></article>
+          <article class="service-item"><h3>Компьютерная техника и&nbsp;ИТ-инфраструктура</h3><p>Компьютеры, ноутбуки, периферия и&nbsp;оргтехника для&nbsp;рабочих мест, а&nbsp;также серверы и&nbsp;сетевое оборудование.</p></article>
+          <article class="service-item"><h3>Потребительская электроника</h3><p>Смартфоны, планшеты и&nbsp;игровые приставки для&nbsp;общения, повседневных задач и&nbsp;развлечений.</p></article>
+          <article class="service-item"><h3>Системы безопасности и&nbsp;контроля доступа</h3><p>Камеры и&nbsp;видеорегистраторы для&nbsp;видеонаблюдения, домофоны, считыватели карт и&nbsp;контроллеры для&nbsp;управления доступом.</p></article>
+          <article class="service-item"><h3>Измерительная и&nbsp;диагностическая техника</h3><p>Мультиметры, осциллографы и&nbsp;тепловизоры для&nbsp;проверки оборудования и&nbsp;поиска неисправностей.</p></article>
+          <article class="service-item"><h3>Профессиональное аудио-&nbsp;и&nbsp;видеооборудование</h3><p>Микшерные пульты, усилители звука, проекторы и&nbsp;видеомикшеры для&nbsp;студий, конференц-залов и&nbsp;концертных площадок.</p></article>
+          <article class="service-item"><h3>Бытовая и&nbsp;климатическая техника</h3><p>Холодильники, стиральные машины, кондиционеры и&nbsp;очистители воздуха для&nbsp;дома и&nbsp;офиса.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="industrial">
+      <div class="container industrial-layout">
+        <div class="industrial-copy">
+          <span class="eyebrow">Для производственных задач</span>
+          <h2>Не только ремонт — создаем вспомогательные решения.</h2>
+          <p>Изготавливаем вспомогательное оборудование и ЗИП для производства, когда стандартного решения недостаточно.</p>
+          <a class="button secondary" href="mailto:info@itmpro.ru?subject=Запрос%20на%20изготовление%20ЗИП" data-cta>Обсудить техническую задачу</a>
+        </div>
+
+        <div class="industrial-list">
+          <div>Вспомогательное оборудование</div>
+          <div>Запасные части для производства</div>
+          <div>Программирование ПЗУ</div>
+          <div>Монтаж микросхем BGA</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container advantages">
+        <div>
+          <span class="eyebrow">Почему ИТМ-Сервис</span>
+          <h2>Технический подход вместо догадок.</h2>
+
+          <div class="advantage-list">
+            <article class="advantage"><h3>Квалифицированные специалисты</h3><p>Работы выполняют специалисты с опытом ремонта электронной и промышленной техники.</p></article>
+            <article class="advantage"><h3>Конкурентные цены</h3><p>Стоимость определяется задачей, диагностикой и необходимыми комплектующими.</p></article>
+            <article class="advantage"><h3>Надежные поставщики</h3><p>Используем комплектующие и ЗИП от надежных поставщиков.</p></article>
+            <article class="advantage"><h3>Гарантии на работы</h3><p>На выполненные работы предоставляются гарантии.</p></article>
+          </div>
+        </div>
+
+        <aside class="diagnostic-note"><div>
+          <strong>Техническое заключение при диагностике.</strong>
+          <p>Вы получаете результат проверки оборудования и понимание дальнейших действий — ремонтировать, обслуживать или искать другое решение.</p></div><svg aria-hidden="true" class="scope" viewBox="0 0 440 160" preserveAspectRatio="none" fill="none"><path stroke="#527285" stroke-dasharray="4 5" d="M0 80H440M220 0V160"/><path stroke="#27b7e8" stroke-width="2.5" d="M0 92H48L57 75L67 108L78 54L92 123L108 23L126 137L144 46L158 102L170 80H220"/><path stroke="#91cf38" stroke-width="3" d="M220 80V42H264V118H308V42H352V118H396V42H440"/><circle cx="220" cy="80" r="5" fill="#edf3f5"/></svg>
+        </aside>
+      </div>
+    </section>
+
+    <section class="audience">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Кому помогаем</span>
+          <h2>От рабочего места до производственной линии.</h2>
+        </div>
+
+        <div class="audience-strip">
+          <div class="audience-card"><b>01</b><p>Малый, средний и крупный бизнес</p></div>
+          <div class="audience-card"><b>02</b><p>ИП и самозанятые</p></div>
+          <div class="audience-card"><b>03</b><p>Коммерческие и некоммерческие предприятия</p></div>
+          <div class="audience-card"><b>04</b><p>Физические лица</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients" aria-labelledby="clients-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Наши клиенты</span>
+          <h2 id="clients-title">Техника разная. Требование одно — рабочий результат.</h2>
+          <p>Переключите категорию, чтобы увидеть основные задачи, с которыми к нам обращаются.</p>
+        </div>
+
+        <div class="client-carousel">
+          <div class="client-track" id="client-track">
+            <article class="client-slide"><svg aria-hidden="true" viewBox="0 0 96 96" fill="none" style="color:var(--cyan)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 81V40L32 26V40L56 26V45H67L69 12H81L85 81ZM19 57H29V66H19ZM40 57H50V66H40ZM61 57H71V66H61Z"/></svg><h3>Производственные предприятия</h3><p>ИБП, частотные преобразователи, ЧПУ, промышленное электрооборудование, вспомогательное оборудование и ЗИП.</p></article>
+            <article class="client-slide"><svg aria-hidden="true" viewBox="0 0 96 96" fill="none" style="color:var(--lime)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M15 43V81H81V43M9 34L18 15H78L87 34Q78 54 67 34Q58 54 48 34Q38 54 29 34Q18 54 9 34ZM29 34L34 15M48 34V15M67 34L62 15M26 81V54H43V81M54 54H71V68H54Z"/></svg><h3>Торговля и сервис</h3><p>Торговое оборудование, счетчики монет и купюр Dors, DoCash, Kisan, Magner, Hyundai и Hitachi, оргтехника, картриджи и коммутационное оборудование.</p></article>
+            <article class="client-slide"><svg aria-hidden="true" viewBox="0 0 96 96" fill="none" style="color:var(--violet)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M55 68H9V15H79V36M9 55H55M38 68V80M24 80H51M63 43H87V84H63ZM73 77H77"/></svg><h3>Офисы и частные пользователи</h3><p>Ноутбуки, компьютеры, серверы, периферия, смартфоны, планшеты, игровые приставки и телевизоры.</p></article>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" id="prev-slide" aria-label="Предыдущая категория">←</button>
+          <button type="button" id="next-slide" aria-label="Следующая категория">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="container pricing-layout">
+        <div class="section-head">
+          <span class="eyebrow">Стоимость</span>
+          <h2>Сначала диагностика — затем точная оценка.</h2>
+          <p>Цена зависит от типа оборудования, характера неисправности, объема работ и необходимых комплектующих. Свяжитесь с нами, чтобы обсудить конкретную задачу.</p>
+          <a class="button" href="mailto:info@itmpro.ru?subject=Запрос%20стоимости%20ремонта" data-cta>Запросить расчет</a>
+        </div>
+
+        <div>
+          <div class="price-table">
+            <div class="price-line"><span>Ремонт и обслуживание электроники</span><span>После диагностики</span></div>
+            <div class="price-line"><span>Банковское оборудование Dors, DoCash, Magner, Kisan, Hitachi и Hyundai</span><span>После диагностики</span></div>
+            <div class="price-line"><span>BGA-монтаж и программирование ПЗУ</span><span>После оценки задачи</span></div>
+            <div class="price-line"><span>Изготовление оборудования и ЗИП</span><span>По техническому заданию</span></div>
+          </div>
+          <p class="price-footnote">Техническое заключение предоставляется при диагностике оборудования.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Вопросы и ответы</span>
+          <h2>Что важно узнать до обращения.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details><summary>Какие виды электроники вы ремонтируете?</summary><p>Мы ремонтируем и обслуживаем источники бесперебойного питания, частотные преобразователи, модули ЧПУ, промышленное и торговое оборудование, банковское счетное оборудование Dors, DoCash, Kisan, Magner, Hyundai и Hitachi, оргтехнику, смартфоны, планшеты, игровые приставки, ноутбуки, компьютеры, серверы, периферию, телевизоры и коммутационное оборудование.</p></details>
+          <details><summary>Является ли ИТМ-Сервис сервисным центром Dors?</summary><p>Да. Компания ИТМ-Сервис является сервисным центром Dors — первой российской компании, специализирующейся на разработке и производстве банковской и кассовой техники.</p></details>
+          <details><summary>Можно ли получить техническое заключение?</summary><p>Да. При диагностике оборудования предоставляется техническое заключение с результатами проверки и рекомендациями по дальнейшим работам.</p></details>
+          <details><summary>Вы выполняете BGA-монтаж и программирование ПЗУ?</summary><p>Да, выполняем монтаж микросхем BGA и программирование ПЗУ.</p></details>
+          <details><summary>От чего зависит стоимость ремонта?</summary><p>Стоимость зависит от типа оборудования, характера неисправности, объема диагностики, необходимых комплектующих и ЗИП. Точную стоимость можно определить после диагностики.</p></details>
+          <details><summary>Работаете ли вы с организациями и частными лицами?</summary><p>Да. Мы работаем с малым, средним и крупным бизнесом, ИП, самозанятыми, коммерческими и некоммерческими предприятиями, а также с физическими лицами.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <span class="eyebrow">Контакты</span>
+          <h2>Опишите неисправность — начнем с задачи.</h2>
+          <p>Напишите, какое оборудование вышло из строя, что уже проверяли и насколько срочно нужен результат. Мы сориентируем по дальнейшим шагам.</p>
+
+          <div class="contact-actions">
+            <a class="button" href="mailto:info@itmpro.ru?subject=Заявка%20на%20ремонт" data-cta>Отправить заявку</a>
+            <a class="button secondary" href="https://yandex.ru/maps/-/CXTSiJj6" target="_blank" rel="noopener">Открыть метку на карте</a>
+          </div>
+        </div>
+
+        <div class="contact-data">
+          <a href="tel:+74812339957"><span>Городской телефон</span><span>8(4812)339957</span></a>
+          <a href="tel:+79101176822"><span>Мобильный телефон</span><span>+79101176822</span></a>
+          <a href="mailto:info@itmpro.ru"><span>Электронная почта</span><span>info@itmpro.ru</span></a>
+          <a href="https://vk.ru/itmpro" target="_blank" rel="noopener"><span>Сообщество</span><span>vk.ru/itmpro</span></a>
+          <div><span>Регион работы</span><span>Смоленск, Смоленская область</span></div>
+          <div><span>Адрес</span><span>РФ, 214030, г. Смоленск, ул. Николаева, д. 32</span></div>
+          <a href="https://yandex.ru/maps/-/CXTSiJj6" target="_blank" rel="noopener"><span>Яндекс Карты</span><span class="map-link">Открыть метку</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>ИТМ-Сервис</strong>
+      <span>Диагностика, ремонт и обслуживание оборудования</span>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const menuButton=document.querySelector('.menu-toggle');
+      const menu=document.querySelector('#main-menu');
+
+      menuButton.addEventListener('click',function(){
+        const isOpen=menu.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded',String(isOpen));
+        menuButton.setAttribute('aria-label',isOpen?'Закрыть меню':'Открыть меню');
+        menuButton.textContent=isOpen?'Закрыть':'Меню';
+      });
+
+      menu.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click',function(){
+          menu.classList.remove('open');
+          menuButton.setAttribute('aria-expanded','false');
+          menuButton.setAttribute('aria-label','Открыть меню');
+          menuButton.textContent='Меню';
+        });
+      });
+
+      const track=document.querySelector('#client-track');
+      const slides=document.querySelectorAll('.client-slide');
+      const previous=document.querySelector('#prev-slide');
+      const next=document.querySelector('#next-slide');
+      let current=0;
+
+      function showSlide(index){
+        current=(index+slides.length)%slides.length;
+        track.style.transform='translateX(-'+current*100+'%)';
+      }
+
+      previous.addEventListener('click',function(){showSlide(current-1)});
+      next.addEventListener('click',function(){showSlide(current+1)});
+    })();
+  </script>
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(55343623, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/55343623" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+</body>
+</html>
