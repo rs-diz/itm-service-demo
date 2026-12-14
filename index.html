@@ -863,6 +863,15 @@
 .scope{width:100%;height:clamp(126px,14vw,200px);background:linear-gradient(#23303a77 1px,transparent 1px),linear-gradient(90deg,#23303a77 1px,transparent 1px);background-size:24px 24px}
 .client-slide svg{display:block;width:88px;margin:0 auto 22px;filter:drop-shadow(0 0 14px currentColor)}
 @media(max-width:620px){.client-slide{padding:30px 6px}.client-slide svg{width:64px}.diagnostic-note{padding:20px}}
+
+@media(min-width:941px){
+.hero-copy{container-type:inline-size}
+.hero-copy h1{font-size:8.45cqw}
+.hero-copy h1 span{display:block}
+.hero-mark{align-self:stretch;min-height:0}
+.hero-mark img{position:absolute;width:96%;height:100%;object-fit:contain}
+}
+@media(max-width:940px){.hero-copy h1{font-size:clamp(35px,8.7vw,52px)}}
 </style>
 
   <script type="application/ld+json">
@@ -921,7 +930,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">Смоленск / Смоленская область</span>
-          <h1>Ремонтируем электронику, на которой держится работа.</h1>
+          <h1>Ремонтируем <span>электронику, на&nbsp;которой</span> держится работа.</h1>
           <p>Диагностика, ремонт и обслуживание силовой и промышленной электроники, торгового и банковского оборудования, компьютерной техники и ИТ-инфраструктуры, потребительской электроники</p>
           <div class="hero-actions">
             <a class="button" href="mailto:info@itmpro.ru?subject=Заявка%20на%20диагностику" data-cta>Запросить диагностику</a>
